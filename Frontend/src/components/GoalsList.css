@@ -1,0 +1,121 @@
+/* 🌿 Nature-Themed Goals List */
+
+.goals-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.goals-section {
+  animation: fadeIn 0.4s ease;
+}
+
+.goals-section h3 {
+  color: #1a472a;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.goals-section h3::before {
+  font-size: 1.5rem;
+}
+
+.pending-section h3::before {
+  content: '📋';
+}
+
+.completed-section h3::before {
+  content: '✅';
+}
+
+.goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.completed-section .goals-section h3 {
+  color: #2d7a3e;
+  opacity: 0.8;
+}
+
+.goals-loading,
+.goals-error,
+.goals-empty {
+  text-align: center;
+  padding: 2.5rem;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.goals-loading {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  color: #1b5e20;
+  font-size: 1.1rem;
+}
+
+.goals-error {
+  background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+  color: #c62828;
+  border: 2px solid #e57373;
+}
+
+.goals-error button {
+  margin-top: 1.5rem;
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.goals-error button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(211, 47, 47, 0.3);
+}
+
+.goals-empty {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  color: #4caf50;
+  font-size: 1.1rem;
+}
+
+.goals-empty::before {
+  content: '🌱 ';
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .goals-container {
+    gap: 1.5rem;
+  }
+
+  .goals-section h3 {
+    font-size: 1rem;
+  }
+
+  .goals-loading,
+  .goals-error,
+  .goals-empty {
+    padding: 1.5rem;
+  }
+}
